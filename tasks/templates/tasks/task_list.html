@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de tareas</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+
+    <h1>Mis tareas</h1>
+
+    <form method="POST" action="{% url 'task_create' %}">
+        {% csrf_token %}
+
+        <input type="text" name="title" placeholder="Escribe una tarea">
+
+        <button type="submit">Agregar tarea</button>
+    </form>
+
+    <hr>
+
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    {{ task.title }}
+
+                    {% if task.completed %}
+                        ✅ Completada
+                    {% else %}
+                        ⏳ Pendiente
+                    {% endif %}
+                    {% if not task.completed %}
+                        <a href="{% url 'task_complete' task.id %}">Completar</a>
+                    {% endif %}
+                    <a href="{% url 'task_delete' task.id %}">Eliminar</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay tareas todavía.</p>
+    {% endif %}
+
+</body>
+</html>
